@@ -506,7 +506,8 @@ p a:hover, li a:hover {
 .pop-card {
     position: relative;
     cursor: pointer;
-    transition: transform 0.4s ease;
+    margin-bottom: 28px;
+    transition: transform 0.35s ease;
     z-index: 1;
 }
 
@@ -515,7 +516,8 @@ p a:hover, li a:hover {
     aspect-ratio: 3 / 4;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.35s ease;
 }
 
 .pop-image-wrap img {
@@ -527,18 +529,17 @@ p a:hover, li a:hover {
 
 .pop-info {
     position: absolute;
-    bottom: 10px;
+    bottom: -24px;
     left: 0;
     right: 0;
     margin: 0 auto;
-    width: 90%;
-    background-color: var(--honeydew, #1B3644);
-    padding: 20px 15px;
+    width: 88%;
+    background-color: var(--honeydew);
+    padding: 16px 15px;
     border-radius: 8px;
     text-align: center;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-    opacity: 0;
-    transition: all 0.4s ease;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    transition: box-shadow 0.35s ease;
     pointer-events: none;
 }
 
@@ -546,8 +547,8 @@ p a:hover, li a:hover {
     font-family: var(--font-lato);
     font-size: 14px;
     font-weight: 900;
-    color: var(--navy, #F0EAD6);
-    margin: 0 0 5px 0;
+    color: var(--navy);
+    margin: 0 0 4px 0;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -555,18 +556,24 @@ p a:hover, li a:hover {
 .designs .pop-info p {
     font-family: var(--font-lato);
     font-size: 12px;
-    color: var(--light-gray, #D9D9D9);
+    color: var(--light-gray);
     margin: 0;
 }
 
-.pop-card:hover {
+.pop-card:hover,
+.pop-card:focus-visible {
     z-index: 10;
-    transform: translateY(-15px);
+    transform: translateY(-6px) scale(1.03);
 }
 
-.pop-card:hover .pop-info {
-    opacity: 1;
-    bottom: -30px;
+.pop-card:hover .pop-image-wrap,
+.pop-card:focus-visible .pop-image-wrap {
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
+}
+
+.pop-card:hover .pop-info,
+.pop-card:focus-visible .pop-info {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.26);
 }
 
 /* ===== Column Styling ===== */
@@ -1077,4 +1084,602 @@ section:not(.about):has(+ .contact) h2 {
     display: block;
     max-width: 100%;
     height: auto !important;
+}
+/* =========================================================
+   Shared Project & Case Study Pages (The Hoot, Mahiʻai, Cost To Stay 808)
+   ========================================================= */
+
+.project-hero {
+    background-color: var(--navy);
+    padding: 40px 4.5% 70px;
+}
+
+.project-hero .container {
+    max-width: 1200px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-lato);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--honeydew);
+    text-decoration: none;
+    margin-bottom: 32px;
+    transition: opacity 0.25s ease;
+}
+
+.back-link:hover {
+    opacity: 0.7;
+}
+
+.project-title {
+    font-family: var(--font-lato);
+    font-size: clamp(34px, 4.2vw, 58px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--honeydew);
+    max-width: 840px;
+    margin-bottom: 24px;
+}
+
+.project-title .serif-accent {
+    font-family: var(--font-lora);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    padding: 20px 0;
+    margin-bottom: 28px;
+    border-top: 1px solid rgba(27, 54, 68, 0.2);
+    border-bottom: 1px solid rgba(27, 54, 68, 0.2);
+    font-family: var(--font-lato);
+    font-size: 15px;
+    color: var(--honeydew);
+}
+
+.project-meta strong {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 12px;
+    display: block;
+    color: var(--powder-blush);
+    margin-bottom: 2px;
+}
+
+.project-intro {
+    font-size: 20px;
+    line-height: 1.65;
+    max-width: 780px;
+    color: var(--honeydew);
+    margin-bottom: 0;
+}
+
+.section-label {
+    font-family: var(--font-viaoda);
+    font-size: clamp(34px, 4.5vw, 56px);
+    color: var(--honeydew);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+}
+
+.section-subcopy {
+    font-size: 18px;
+    max-width: 700px;
+    margin-bottom: 36px;
+}
+
+/* Shared Bootstrap Lightbox Modal */
+.modal-content {
+    background-color: var(--navy);
+    border: none;
+    border-radius: 12px;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(27, 54, 68, 0.15);
+}
+
+.modal-title {
+    font-family: var(--font-lora);
+    color: var(--honeydew);
+    font-size: 20px;
+}
+
+/* =========================================================
+   The Hoot — Spreads & 5-Slide Instagram Carousel
+   ========================================================= */
+
+.spreads-section {
+    background-color: var(--navy);
+    padding: 20px 4.5% 90px;
+}
+
+.spreads-section .container {
+    max-width: 1200px;
+}
+
+.spread-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+}
+
+.spread-card {
+    background-color: rgba(92, 107, 93, 0.14);
+    padding: 28px;
+    border-radius: 16px;
+}
+
+.spread-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: zoom-in;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(27, 54, 68, 0.16);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spread-frame:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(27, 54, 68, 0.22);
+}
+
+.spread-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Subtle center gutter crease to evoke an open print spread */
+.spread-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        to right,
+        transparent 48.2%,
+        rgba(27, 54, 68, 0.08) 49.6%,
+        rgba(27, 54, 68, 0.16) 50%,
+        rgba(27, 54, 68, 0.06) 50.4%,
+        transparent 51.8%
+    );
+}
+
+.spread-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--honeydew);
+}
+
+.spread-caption span {
+    font-weight: 700;
+}
+
+.spread-actions {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.spread-actions button,
+.spread-actions a {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--honeydew);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.spread-actions button:hover,
+.spread-actions a:hover {
+    opacity: 0.75;
+}
+
+.carousel-section {
+    background-color: var(--powder-blush);
+    color: var(--navy);
+    padding: 90px 4.5% 110px !important;
+    position: relative;
+    z-index: 3;
+}
+
+.carousel-section .container {
+    max-width: 1280px;
+}
+
+.carousel-section .section-label,
+.carousel-section .section-subcopy {
+    color: var(--navy);
+}
+
+.carousel-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 8px 32px;
+}
+
+.carousel-slide {
+    flex: 1 1 0;
+    position: relative;
+    border: none;
+    padding: 0;
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.84;
+    transform: scale(0.97);
+    box-shadow: 0 6px 16px rgba(27, 54, 68, 0.18);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.carousel-slide img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-slide.is-active,
+.carousel-slide:focus-visible {
+    opacity: 1;
+    transform: scale(1.07) translateY(-4px);
+    z-index: 3;
+    box-shadow: 0 20px 38px rgba(27, 54, 68, 0.32);
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+.slide-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(27, 54, 68, 0.85);
+    color: var(--navy);
+    font-family: var(--font-lato);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.carousel-hint {
+    font-size: 14px;
+    color: var(--navy);
+    opacity: 0.9;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   Mahiʻai Marketplace & Cost To Stay 808 — Browser / Prototype Viewer
+   ========================================================= */
+
+.viewer-section {
+    background-color: var(--powder-blush);
+    color: var(--navy);
+    padding: 80px 4.5% 110px !important;
+    position: relative;
+    z-index: 3;
+}
+
+.viewer-section .container {
+    max-width: 1080px;
+}
+
+.viewer-section .section-label,
+.viewer-section .section-subcopy {
+    color: var(--navy);
+}
+
+.screen-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.screen-tab {
+    background-color: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-family: var(--font-lato);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.screen-tab:hover {
+    background-color: rgba(240, 234, 214, 0.16);
+}
+
+.screen-tab.is-active {
+    background-color: var(--navy);
+    color: var(--honeydew);
+}
+
+.screen-tab:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+.browser-window {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid rgba(27, 54, 68, 0.35);
+    box-shadow: 0 22px 48px rgba(27, 54, 68, 0.28);
+    background-color: #FAF6F0;
+}
+
+.browser-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background-color: var(--honeydew);
+    color: var(--navy);
+    font-family: var(--font-lato);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.browser-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.browser-dots {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.browser-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(240, 234, 214, 0.45);
+}
+
+.browser-url {
+    font-weight: 500;
+    color: var(--light-gray);
+    letter-spacing: 0.02em;
+}
+
+.browser-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.scroll-hint {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+}
+
+.expand-btn {
+    background: transparent;
+    border: 1px solid rgba(240, 234, 214, 0.6);
+    border-radius: 6px;
+    color: var(--navy);
+    font-family: var(--font-lato);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.expand-btn:hover {
+    background-color: var(--navy);
+    color: var(--honeydew);
+}
+
+.browser-viewport {
+    height: 640px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: #FAF6F0;
+    scroll-behavior: smooth;
+}
+
+.browser-viewport:focus-visible {
+    outline: 3px solid var(--honeydew);
+    outline-offset: -3px;
+}
+
+.browser-viewport img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Figma Prototype Iframe Viewport (Cost To Stay 808) */
+.prototype-viewport {
+    height: 700px;
+    background-color: #FAF6F0;
+}
+
+.prototype-viewport iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Dynamic Caption Bar & 3-Screen Overview Cards */
+.screen-caption-box {
+    margin-top: 22px;
+    padding: 18px 22px;
+    background-color: rgba(27, 54, 68, 0.25);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 8px 8px 0;
+}
+
+.screen-caption-title {
+    font-family: var(--font-lato);
+    font-size: 14px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.screen-caption-text {
+    font-family: var(--font-lato);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--navy);
+    margin: 0;
+}
+
+.screen-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.screen-overview-grid .screen-caption-box {
+    margin-top: 0;
+}
+
+/* =========================================================
+   Project Pages — Tablet, Mobile & Reduced Motion
+   ========================================================= */
+
+@media (max-width: 992px) {
+    .carousel-strip {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 20px 12px 28px;
+        gap: 18px;
+    }
+
+    .carousel-slide {
+        flex: 0 0 72%;
+        scroll-snap-align: center;
+    }
+
+    .carousel-slide.is-active {
+        transform: scale(1.04);
+    }
+
+    .screen-overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-hero {
+        padding: 24px 20px 44px;
+    }
+
+    .project-intro,
+    .section-subcopy {
+        font-size: 17px;
+    }
+
+    .spreads-section {
+        padding: 10px 20px 60px;
+    }
+
+    .spread-card {
+        padding: 16px;
+    }
+
+    .carousel-section {
+        padding: 60px 20px 90px !important;
+    }
+
+    .carousel-slide {
+        flex: 0 0 80%;
+    }
+
+    .viewer-section {
+        padding: 56px 20px 90px !important;
+    }
+
+    .screen-tabs {
+        gap: 8px;
+    }
+
+    .screen-tab {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .browser-viewport {
+        height: 480px;
+    }
+
+    .prototype-viewport {
+        height: 520px;
+    }
+
+    .browser-url {
+        display: none;
+    }
+
+    .screen-caption-text {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .browser-viewport {
+        scroll-behavior: auto;
+    }
+
+    .spread-frame,
+    .carousel-slide,
+    .screen-tab,
+    .expand-btn {
+        transition: none;
+    }
 }
